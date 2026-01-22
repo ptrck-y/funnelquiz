@@ -14,13 +14,18 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             background-color: #ffffff;
-            line-height: 1.6;
+            line-height: 1.4;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
         .container {
             max-width: 800px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 15px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         .progress-bar {
@@ -28,8 +33,9 @@
             height: 8px;
             background-color: #e0e0e0;
             border-radius: 10px;
-            margin-bottom: 30px;
+            margin-bottom: 15px; 
             overflow: hidden;
+            flex-shrink: 0;
         }
 
         .progress-fill {
@@ -41,44 +47,51 @@
 
         .logo {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 10px;
+            flex-shrink: 0;
         }
 
-        /* CHANGED: Logic for Image Logo instead of SVG */
         .logo img {
-            width: 200px;       /* Sets a nice width */
-            height: auto;       /* Maintains aspect ratio */
-            max-width: 100%;    /* Ensures it doesn't overflow on tiny screens */
+            width: 140px;
+            height: auto;
+            max-width: 100%;
             display: inline-block;
         }
 
         .question-container {
-            margin-bottom: 40px;
+            margin-bottom: 15px;
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
         }
 
         h1, h2 {
             text-align: center;
             color: #1f2937;
-            margin-bottom: 15px;
-            font-size: 28px;
+            margin-bottom: 10px;
+            font-size: 22px;
             font-weight: bold;
+            line-height: 1.3;
         }
 
         .subtitle {
             text-align: center;
             color: #6b7280;
-            margin-bottom: 30px;
-            font-size: 16px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.4;
         }
 
         .options {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 10px;
+            margin-bottom: 15px;
         }
 
         .option-btn {
-            padding: 18px 24px;
+            padding: 15px 20px;
             background-color: #007bff;
             color: white;
             border: 2px solid #007bff;
@@ -107,11 +120,12 @@
         .gender-options {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 15px;
+            margin-bottom: 15px;
         }
 
         .gender-btn {
-            padding: 30px 20px;
+            padding: 20px 15px;
             background-color: #007bff;
             color: white;
             border: 2px solid #007bff;
@@ -133,17 +147,22 @@
         }
 
         .gender-icon {
-            font-size: 64px;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .input-group {
             margin-bottom: 15px;
+            flex-shrink: 0;
         }
 
         .input-field {
             width: 100%;
-            padding: 18px 24px;
-            font-size: 18px;
+            padding: 15px 20px;
+            font-size: 16px;
             border: 2px solid #d1d5db;
             border-radius: 10px;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         .input-field:focus {
@@ -154,15 +173,16 @@
         .error-message {
             color: #dc2626;
             background-color: #fef2f2;
-            padding: 12px;
+            padding: 10px;
             border-radius: 8px;
             border: 1px solid #fecaca;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
+            font-size: 14px;
         }
 
         .next-btn {
             width: 100%;
-            padding: 18px 24px;
+            padding: 16px 20px;
             background-color: #007bff;
             color: white;
             border: none;
@@ -171,6 +191,9 @@
             font-weight: bold;
             cursor: pointer;
             transition: background-color 0.2s;
+            flex-shrink: 0;
+            white-space: nowrap;
+            text-overflow: ellipsis;
         }
 
         .next-btn:hover {
@@ -181,54 +204,173 @@
             background: linear-gradient(135deg, #f0f7ff 0%, #dbeafe 100%);
             border: 2px solid #90caf9;
             border-radius: 15px;
-            padding: 40px;
-            margin-bottom: 30px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            flex: 1 1 auto;
+            overflow-y: auto;
         }
 
         .info-box h2 {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            font-size: 20px;
         }
 
-        .testimonial-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            background-color: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
+        .info-box p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 12px;
         }
 
-        .testimonial-item {
-            aspect-ratio: 1;
-            background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
-            border-radius: 10px;
+        .testimonial-image-container {
             display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 48px;
+            align-items: center;
+            margin: 0 auto 15px auto;
+            width: 100%;
+            height: 25vh;
+            max-height: 200px;
+            min-height: 120px;
         }
 
-        .loading-screen {
+        .testimonial-image-container img {
+            height: 100%;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 20px 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+            min-height: 200px;
+        }
+
+        .chart-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1f2937;
+        }
+
+        .chart-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chart-y-axis {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-top: 10px;
+            padding-bottom: 50px;
+            min-width: 45px;
+        }
+
+        .y-axis-label {
+            font-size: 11px;
+            color: #6b7280;
+            text-align: right;
+            padding-right: 5px;
+        }
+
+        .chart-content {
+            flex: 1;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 240px;
+            padding-bottom: 30px;
+            border-left: 2px solid #e5e7eb;
+            position: relative;
+        }
+
+        .chart-content::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e5e7eb;
+        }
+
+        .chart-bar-wrapper {
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            min-height: 400px;
+            width: 22%;
+            position: relative;
         }
 
-        .spinner {
-            width: 64px;
-            height: 64px;
-            border: 4px solid #90caf9;
-            border-top-color: transparent;
+        .bar-value-label {
+            position: absolute;
+            top: -25px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #1e40af;
+            white-space: nowrap;
+        }
+
+        .chart-bar-fill {
+            width: 100%;
+            max-width: 50px;
+            border-radius: 8px 8px 0 0;
+            transition: height 0.5s ease;
+        }
+
+        .bar-label-text {
+            font-size: 12px;
+            margin-top: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .target-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            font-size: 18px;
         }
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        .chart-summary {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .chart-summary strong {
+            color: #1e40af;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 10px; }
+            .logo img { width: 110px; }
+            .info-box { padding: 12px; }
+            .info-box h2 { font-size: 18px; }
+            .info-box p { font-size: 14px; }
+            .testimonial-image-container { height: 20vh; }
+            .next-btn { font-size: 16px; padding: 14px; }
+            .chart-y-axis { min-width: 35px; }
+            .y-axis-label { font-size: 10px; }
+            h1, h2 { font-size: 20px; }
         }
 
         .results-container {
@@ -240,7 +382,7 @@
         .results-box {
             background-color: white;
             border-radius: 15px;
-            padding: 40px;
+            padding: 30px;
             margin-bottom: 30px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
@@ -266,19 +408,19 @@
 
         .weight-table td {
             border: 2px solid #d1d5db;
-            padding: 30px;
+            padding: 20px;
             text-align: center;
         }
 
         .weight-circle {
-            width: 120px;
-            height: 120px;
+            width: 100px;
+            height: 100px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 15px;
-            font-size: 32px;
+            font-size: 28px;
             font-weight: bold;
         }
 
@@ -310,13 +452,22 @@
 
         .product-image {
             background-color: #d1d5db;
-            height: 300px;
+            height: 250px;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: #6b7280;
             margin-bottom: 20px;
+            padding: 0;
+            overflow: hidden;
+            background: none;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .price-container {
@@ -353,10 +504,14 @@
             display: block;
             text-align: center;
             transition: background-color 0.2s;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
         }
 
         .order-btn:hover {
             background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.2);
         }
 
         .guarantee {
@@ -364,12 +519,13 @@
             font-weight: bold;
             margin-top: 15px;
             color: #374151;
+            margin-bottom: 30px;
         }
 
         .reviews-section {
             background-color: white;
             border-radius: 15px;
-            padding: 40px;
+            padding: 30px;
             margin-bottom: 30px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
@@ -461,25 +617,39 @@
         .hidden {
             display: none;
         }
+        
+        .loading-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
 
-        @media (max-width: 768px) {
-            .gender-options {
-                grid-template-columns: 1fr;
-            }
+        .spinner {
+            width: 64px;
+            height: 64px;
+            border: 4px solid #90caf9;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
 
-            .testimonial-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
 
-            .weight-table {
-                font-size: 14px;
-            }
+        .bullets-container {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
 
-            .weight-circle {
-                width: 80px;
-                height: 80px;
-                font-size: 24px;
-            }
+        .bullets-container p {
+            margin-bottom: 8px;
+            font-size: 14px;
         }
     </style>
 </head>
@@ -487,7 +657,7 @@
     <div id="app"></div>
 
     <script>
-        const quizData = {
+        var quizData = {
             questions: [
                 {
                     id: 'goal',
@@ -594,77 +764,74 @@
             ]
         };
 
-        let currentStep = 0;
-        let answers = {};
-        let isLoading = false;
+        var currentStep = 0;
+        var answers = {};
+        var isLoading = false;
 
         function generatePersonalizedChart() {
-            const currentWeight = parseFloat(answers.weight) || 75;
-            const targetWeight = parseFloat(answers.targetWeight) || 65;
-            const weightDiff = (currentWeight - targetWeight) <= 0 ? 1 : (currentWeight - targetWeight);
+            var currentWeight = parseFloat(answers.weight) || 75;
+            var targetWeight = parseFloat(answers.targetWeight) || 65;
+            var weightDiff = (currentWeight - targetWeight) <= 0 ? 1 : (currentWeight - targetWeight);
             
-            const month1 = currentWeight - (weightDiff * 0.4);
-            const month2 = currentWeight - (weightDiff * 0.7);
-            const month3 = targetWeight;
+            var month1 = currentWeight - (weightDiff * 0.4);
+            var month2 = currentWeight - (weightDiff * 0.7);
             
-            return `
-                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0;">
-                    <h3 style="text-align: center; margin-bottom: 20px; color: #374151;">Ihr voraussichtlicher Gewichtsverlauf</h3>
-                    <div style="position: relative; height: 250px; display: flex; justify-content: space-around; padding: 20px 0;">
-                        <div style="position: absolute; left: 0; top: 0; bottom: 20px; display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; color: #6b7280;">
-                            <span>${Math.ceil(currentWeight)}kg</span>
-                            <span>${Math.ceil(currentWeight - (weightDiff / 2))}kg</span>
-                            <span>${Math.ceil(targetWeight)}kg</span>
-                        </div>
-                        
-                        <div style="flex: 1; max-width: 100px; margin: 0 10px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
-                            <div style="background: linear-gradient(to top, #3b82f6, #60a5fa); height: 100%; border-radius: 8px 8px 0 0; position: relative;">
-                                <div style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #1e40af; white-space: nowrap;">${currentWeight.toFixed(1)} kg</div>
-                            </div>
-                            <div style="text-align: center; margin-top: 10px; font-size: 14px; font-weight: 600; color: #374151;">Start</div>
-                        </div>
-                        
-                        <div style="flex: 1; max-width: 100px; margin: 0 10px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
-                            <div style="background: linear-gradient(to top, #3b82f6, #93c5fd); height: ${((month1 - targetWeight) / weightDiff) * 100}%; border-radius: 8px 8px 0 0; position: relative;">
-                                <div style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #1d4ed8; white-space: nowrap;">${month1.toFixed(1)} kg</div>
-                            </div>
-                            <div style="text-align: center; margin-top: 10px; font-size: 14px; font-weight: 600; color: #374151;">Monat 1</div>
-                        </div>
-                        
-                        <div style="flex: 1; max-width: 100px; margin: 0 10px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
-                            <div style="background: linear-gradient(to top, #3b82f6, #93c5fd); height: ${((month2 - targetWeight) / weightDiff) * 100}%; border-radius: 8px 8px 0 0; position: relative;">
-                                <div style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #1d4ed8; white-space: nowrap;">${month2.toFixed(1)} kg</div>
-                            </div>
-                            <div style="text-align: center; margin-top: 10px; font-size: 14px; font-weight: 600; color: #374151;">Monat 2</div>
-                        </div>
-                        
-                        <div style="flex: 1; max-width: 100px; margin: 0 10px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
-                            <div style="background: linear-gradient(to top, #2563eb, #3b82f6); height: 20%; border-radius: 8px 8px 0 0; position: relative; display: flex; align-items: center; justify-content: center;">
-                                <div style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #1e3a8a; white-space: nowrap;">${targetWeight.toFixed(1)} kg</div>
-                                <span style="font-size: 24px;">🎯</span>
-                            </div>
-                            <div style="text-align: center; margin-top: 10px; font-size: 14px; font-weight: 600; color: #374151;">Ziel</div>
-                        </div>
-                    </div>
-                    <p style="text-align: center; color: #6b7280; font-size: 14px; margin-top: 20px;">
-                        Geschätzter Gewichtsverlust: <strong style="color: #007bff;">${weightDiff.toFixed(1)} kg</strong> in ca. 3 Monaten
-                    </p>
-                </div>
-            `;
+            var minWeight = Math.min(currentWeight, month1, month2, targetWeight) - 5;
+            var maxWeight = Math.max(currentWeight, month1, month2, targetWeight) + 5;
+            var range = maxWeight - minWeight;
+            
+            var h0 = ((currentWeight - minWeight) / range) * 180;
+            var h1 = ((month1 - minWeight) / range) * 180;
+            var h2 = ((month2 - minWeight) / range) * 180;
+            var h3 = ((targetWeight - minWeight) / range) * 180;
+            
+            var yAxisLabels = '';
+            var step = Math.ceil(range / 3);
+            for (var i = 3; i >= 0; i--) {
+                var labelWeight = Math.round(minWeight + (step * i));
+                yAxisLabels += '<div class="y-axis-label">' + labelWeight + 'kg</div>';
+            }
+
+            return '<div class="chart-container">' +
+                    '<h3 class="chart-title">Ihr voraussichtlicher Gewichtsverlauf</h3>' +
+                    '<div class="chart-wrapper">' +
+                        '<div class="chart-y-axis">' + yAxisLabels + '</div>' +
+                        '<div class="chart-content">' +
+                            '<div class="chart-bar-wrapper">' +
+                                '<div class="bar-value-label">' + currentWeight.toFixed(1) + ' kg</div>' +
+                                '<div class="chart-bar-fill" style="background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%); height: ' + h0 + 'px; box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);"></div>' +
+                                '<span class="bar-label-text">Start</span>' +
+                            '</div>' +
+                            '<div class="chart-bar-wrapper">' +
+                                '<div class="bar-value-label">' + month1.toFixed(1) + ' kg</div>' +
+                                '<div class="chart-bar-fill" style="background: linear-gradient(180deg, #93c5fd 0%, #60a5fa 100%); height: ' + h1 + 'px; box-shadow: 0 2px 8px rgba(96, 165, 250, 0.3);"></div>' +
+                                '<span class="bar-label-text">Monat 1</span>' +
+                            '</div>' +
+                            '<div class="chart-bar-wrapper">' +
+                                '<div class="bar-value-label">' + month2.toFixed(1) + ' kg</div>' +
+                                '<div class="chart-bar-fill" style="background: linear-gradient(180deg, #bfdbfe 0%, #93c5fd 100%); height: ' + h2 + 'px; box-shadow: 0 2px 8px rgba(147, 197, 253, 0.3);"></div>' +
+                                '<span class="bar-label-text">Monat 2</span>' +
+                            '</div>' +
+                            '<div class="chart-bar-wrapper">' +
+                                '<div class="bar-value-label">' + targetWeight.toFixed(1) + ' kg</div>' +
+                                '<div class="chart-bar-fill" style="background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%); height: ' + h3 + 'px; box-shadow: 0 2px 8px rgba(29, 78, 216, 0.4); position: relative;">' +
+                                    '<div class="target-icon">🎯</div>' +
+                                '</div>' +
+                                '<span class="bar-label-text">Ziel</span>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<p class="chart-summary">Geschätzter Gewichtsverlust: <strong>' + weightDiff.toFixed(1) + ' kg</strong> in ca. 3 Monaten</p>' +
+                '</div>';
         }
 
         function render() {
-            const app = document.getElementById('app');
-            const totalSteps = quizData.questions.length + 2;
-            const progress = ((currentStep + 1) / totalSteps) * 100;
+            var app = document.getElementById('app');
+            var totalSteps = quizData.questions.length + 2;
+            var progress = (currentStep / totalSteps) * 100;
 
             if (isLoading) {
-                app.innerHTML = `
-                    <div class="loading-screen">
-                        <div class="spinner"></div>
-                        <h2>Antworten werden analysiert...</h2>
-                    </div>
-                `;
+                app.innerHTML = '<div class="container"><div class="loading-screen"><div class="spinner"></div><h2>Antworten werden analysiert...</h2></div></div>';
                 return;
             }
 
@@ -673,302 +840,289 @@
                 return;
             }
 
-            const question = quizData.questions[currentStep];
+            var question = quizData.questions[currentStep];
             
-            // CHANGED: Replaced SVG with IMG tag for logo
-            let html = `
-                <div class="container">
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: ${progress}%"></div>
-                    </div>
-                    <div class="logo">
-                        <img src="Image/logo.jpg" alt="Purisaki Logo">
-                    </div>
-            `;
+            var html = '<div class="container">' +
+                '<div class="progress-bar"><div class="progress-fill" style="width: ' + progress + '%"></div></div>' +
+                '<div class="logo"><img src="https://statics.myclickfunnels.com/workspace/vBnXGD/image/20403267/file/3feba8a2a866fcd59e5aae3d4eeaf7d9.jpg" alt="Purisaki Logo"></div>';
 
             if (question.type === 'info') {
-                html += `
-                    <div class="info-box">
-                        <h2>${question.title}</h2>
-                         ${question.id === 'testimonial' ? `
-                            <div class="testimonial-grid">
-                                <div class="testimonial-item" style="grid-column: 1 / -1; aspect-ratio: auto; background: none;">
-                                    <img src="Image/Collage.png" alt="Erfolgsgeschichte" style="width: 100%; height: auto; border-radius: 10px; object-fit: cover;">
-                                </div>
-                            </div>
-                        ` : ''}
-                        
-                        ${question.id === 'science' ? generatePersonalizedChart() : ''}
-                        
-                        ${(question.id !== 'testimonial' && question.id !== 'science') ? `
-                            <div style="background: linear-gradient(135deg, #e0f2ff 0%, #dbeafe 100%); height: 250px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 20px 0;">
-                                <div style="text-align: center;">
-                                    <div style="font-size: 72px; margin-bottom: 10px;">📊</div>
-                                    <p style="color: #6b7280; font-weight: 600;">[Grafik: Stoffwechsel-Aktivierung]</p>
-                                </div>
-                            </div>
-                        ` : ''}
-                        
-                        <p style="font-size: 18px; line-height: 1.8; margin-bottom: 15px;">${question.content}</p>
-                        ${question.subtitle ? `<p style="font-size: 18px; font-weight: bold; margin-bottom: 15px;">${question.subtitle}</p>` : ''}
-                        ${question.bullets ? `
-                            <div style="background-color: white; padding: 20px; border-radius: 10px;">
-                                ${question.bullets.map(bullet => `<p style="margin-bottom: 10px;">${bullet}</p>`).join('')}
-                            </div>
-                        ` : ''}
-                    </div>
-                    <button class="next-btn" onclick="nextStep()">Weiter ›</button>
-                `;
+                var btnText = question.id === 'testimonial' ? 'JETZT BESTELLEN & ABNEHMEN >>' : 'Weiter ›';
+                
+                html += '<div class="info-box">' +
+                    '<h2>' + question.title + '</h2>';
+                
+                if (question.id === 'testimonial') {
+                    html += '<div class="testimonial-image-container">' +
+                        '<img src="https://statics.myclickfunnels.com/workspace/vBnXGD/image/20403265/file/c0d1378e3a949c41b120e366fdfb9cb8.png" alt="Erfolgsgeschichte">' +
+                        '</div>';
+                }
+                
+                if (question.id === 'science') {
+                    html += generatePersonalizedChart();
+                }
+                
+                html += '<p>' + question.content + '</p>';
+                
+                if (question.subtitle) {
+                    html += '<p style="font-size: 16px; font-weight: bold; margin-bottom: 10px; margin-top: 15px;">' + question.subtitle + '</p>';
+                }
+                
+                if (question.bullets) {
+                    html += '<div class="bullets-container">';
+                    for (var i = 0; i < question.bullets.length; i++) {
+                        html += '<p>' + question.bullets[i] + '</p>';
+                    }
+                    html += '</div>';
+                }
+                
+                html += '</div><button class="next-btn" onclick="nextStep()">' + btnText + '</button>';
             } else {
-                html += `
-                    <div class="question-container">
-                        <h2>${question.question}</h2>
-                        ${question.subtitle ? `<p class="subtitle">${question.subtitle}</p>` : ''}
-                `;
+                html += '<div class="question-container">' +
+                    '<h2>' + question.question + '</h2>';
+                    if (question.subtitle) {
+                    html += '<p class="subtitle">' + question.subtitle + '</p>';
+                }
 
                 if (question.type === 'single') {
                     html += '<div class="options">';
-                    question.options.forEach(option => {
-                        const selected = answers[question.id] === option ? 'selected' : '';
-                        html += `<button class="option-btn ${selected}" onclick="selectOption('${question.id}', '${option}')">${option}</button>`;
-                    });
+                    for (var i = 0; i < question.options.length; i++) {
+                        var option = question.options[i];
+                        var selected = answers[question.id] === option ? 'selected' : '';
+                        html += '<button class="option-btn ' + selected + '" onclick="selectOption(\'' + question.id + '\', \'' + option + '\')">' + option + '</button>';
+                    }
                     html += '</div>';
                 } else if (question.type === 'gender') {
                     html += '<div class="gender-options">';
-                    question.options.forEach(option => {
-                        const selected = answers[question.id] === option ? 'selected' : '';
-                        const icon = option === 'Männlich' ? '👨' : '👩';
-                        html += `
-                            <button class="gender-btn ${selected}" onclick="selectOption('${question.id}', '${option}')">
-                                <div class="gender-icon">${icon}</div>
-                                <div style="font-weight: 600; font-size: 16px;">${option}</div>
-                            </button>
-                        `;
-                    });
+                    for (var i = 0; i < question.options.length; i++) {
+                        var option = question.options[i];
+                        var selected = answers[question.id] === option ? 'selected' : '';
+                        var icon = option === 'Männlich' ? '👨' : '👩';
+                        html += '<button class="gender-btn ' + selected + '" onclick="selectOption(\'' + question.id + '\', \'' + option + '\')">' +
+                            '<div class="gender-icon">' + icon + '</div>' +
+                            '<div>' + option + '</div></button>';
+                    }
                     html += '</div>';
                 } else if (question.type === 'input') {
-                    html += `
-                        <input type="number" id="input-${question.id}" class="input-field" placeholder="${question.placeholder}" value="${answers[question.id] || ''}" oninput="updateInput('${question.id}', this.value)">
-                        <div id="error-${question.id}" class="error-message hidden"></div>
-                        <button class="next-btn" onclick="validateAndNext()">Weiter ›</button>
-                    `;
+                    var val = answers[question.id] || '';
+                    html += '<input type="number" id="input-' + question.id + '" class="input-field" placeholder="' + question.placeholder + '" value="' + val + '" oninput="updateInput(\'' + question.id + '\', this.value)">' +
+                        '<div id="error-' + question.id + '" class="error-message hidden"></div>' +
+                        '<button class="next-btn" onclick="validateAndNext()">Weiter ›</button>';
                 }
 
-                html += '</div>';
+                html += '</div>'; // Close question-container
             }
 
-            html += '</div>';
+            html += '</div>'; // Close container
             app.innerHTML = html;
         }
 
-        function selectOption(questionId, value) {
+        // --- Helper Functions attached to window for HTML access ---
+
+        window.selectOption = function(questionId, value) {
             answers[questionId] = value;
             render();
-            setTimeout(() => nextStep(), 300);
-        }
+            setTimeout(function() {
+                nextStep();
+            }, 300);
+        };
 
-        function updateInput(questionId, value) {
+        window.updateInput = function(questionId, value) {
             answers[questionId] = value;
-        }
+        };
 
-        function validateAndNext() {
-            const question = quizData.questions[currentStep];
-            const value = answers[question.id];
-            const numValue = parseFloat(value);
-
-            let error = '';
+        window.validateAndNext = function() {
+            var question = quizData.questions[currentStep];
+            var value = answers[question.id];
+            var numValue = parseFloat(value);
+            var error = '';
 
             if (!value) {
                 error = 'Bitte geben Sie einen Wert ein';
             } else if (question.id === 'height') {
                 if (numValue < 150 || numValue > 250) {
-                    error = 'Bitte geben Sie eine realistische Körpergröße ein (zwischen 150 cm und 250 cm)';
+                    error = 'Bitte geben Sie eine realistische Körpergröße ein (150-250cm)';
                 }
             } else if (question.id === 'weight') {
                 if (numValue < 50 || numValue > 200) {
-                    error = 'Bitte geben Sie ein realistisches Gewicht ein (zwischen 50 kg und 200 kg)';
+                    error = 'Bitte geben Sie ein realistisches Gewicht ein (50-200kg)';
                 }
             } else if (question.id === 'targetWeight') {
-                const currentWeight = parseFloat(answers.weight);
+                var currentWeight = parseFloat(answers.weight);
                 if (Math.abs(currentWeight - numValue) > 50) {
-                    error = 'Bitte geben Sie einen realistischen Wert ein. Der Unterschied zwischen Ihrem aktuellen Gewicht und Ihrem Zielgewicht sollte nicht mehr als 50 kg betragen';
+                    error = 'Bitte geben Sie einen realistischen Wert ein (+/- 50kg)';
                 }
             }
 
             if (error) {
-                const errorDiv = document.getElementById(`error-${question.id}`);
+                var errorDiv = document.getElementById('error-' + question.id);
                 errorDiv.textContent = error;
                 errorDiv.classList.remove('hidden');
                 return;
             }
 
             nextStep();
-        }
+        };
 
-        function nextStep() {
+        window.nextStep = function() {
             if (currentStep < quizData.questions.length - 1) {
                 currentStep++;
                 render();
             } else {
                 isLoading = true;
                 render();
-                setTimeout(() => {
+                setTimeout(function() {
                     isLoading = false;
                     currentStep++;
                     render();
                 }, 2000);
             }
-        }
+        };
 
         function calculateBMI() {
-            const heightM = parseFloat(answers.height) / 100;
-            const weight = parseFloat(answers.weight);
+            var heightM = parseFloat(answers.height) / 100;
+            var weight = parseFloat(answers.weight);
+            if (!heightM || !weight) return 'N/A';
             return (weight / (heightM * heightM)).toFixed(1);
         }
 
         function calculateTargetDate() {
-            const weightDiff = parseFloat(answers.weight) - parseFloat(answers.targetWeight);
-            const weeks = Math.ceil(Math.abs(weightDiff) / 0.5);
-            const date = new Date();
-            date.setDate(date.getDate() + (weeks * 7));
-            return date.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            var date = new Date();
+            date.setMonth(date.getMonth() + 3);
+            return date.toLocaleDateString('de-DE', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
         }
 
         function renderResults() {
-            const bmi = calculateBMI();
-            const targetDate = calculateTargetDate();
-            const app = document.getElementById('app');
+            var bmi = calculateBMI();
+            var targetDate = calculateTargetDate();
+            var app = document.getElementById('app');
 
-            app.innerHTML = `
-                <div class="results-container">
-                    <div class="container">
-                        <div class="results-box">
-                            <h1>Ihr Weg zum Zielgewicht</h1>
-                            <p style="text-align: center; font-size: 18px; color: #374151; margin-bottom: 30px;">
-                                Basierend auf Ihren Angaben können Sie Ihr Ziel von <strong>${answers.targetWeight} kg</strong> voraussichtlich bis zum <strong>${targetDate}</strong> erreichen.
-                            </p>
+            // Allow scrolling on results page
+            document.body.style.height = 'auto';
+            document.body.style.overflowX = 'auto';
 
-                            <div class="profile-box">
-                                <p><strong>Ihr Stoffwechsel-Profil:</strong> Optimierungsbedarf.</p>
-                                <p><strong>Haupthindernis:</strong> Langsamer Stoffwechsel & Heißhunger.</p>
-                                <p><strong>Ihr aktueller BMI:</strong> ${bmi}</p>
-                            </div>
+            app.innerHTML =
+                '<div class="results-container">' +
+                    '<div class="container" style="display: block; min-height: auto;">' +
+                        
+                        // Result Box 1: Summary
+                        '<div class="results-box">' +
+                            '<h1>Ihr Weg zum Zielgewicht</h1>' +
+                            '<p style="text-align: center; font-size: 18px; color: #374151; margin-bottom: 30px;">' +
+                                'Basierend auf Ihren Angaben können Sie Ihr Ziel von <strong>' + answers.targetWeight + ' kg</strong> voraussichtlich bis zum <strong>' + targetDate + '</strong> erreichen.' +
+                            '</p>' +
 
-                            <table class="weight-table">
-                                <tr>
-                                    <td class="current-weight">
-                                        <div class="weight-circle">${answers.weight}</div>
-                                        <p style="color: #6b7280;">Aktuell: <strong>${answers.weight} kg</strong></p>
-                                    </td>
-                                    <td class="target-weight">
-                                        <div class="weight-circle">${answers.targetWeight}</div>
-                                        <p style="color: #6b7280;">Ziel: <strong>${answers.targetWeight} kg</strong></p>
-                                        <p style="color: #6b7280; font-size: 14px; margin-top: 10px;">Bauchumfang: -3 bis -5 cm</p>
-                                    </td>
-                                </tr>
-                            </table>
-                        </div>
+                            '<div class="profile-box">' +
+                                '<p><strong>Ihr Stoffwechsel-Profil:</strong> Optimierungsbedarf.</p>' +
+                                '<p><strong>Haupthindernis:</strong> Langsamer Stoffwechsel & Heißhunger.</p>' +
+                                '<p><strong>Ihr aktueller BMI:</strong> ' + bmi + '</p>' +
+                            '</div>' +
 
-                        <div class="results-box">
-                            <h2>Ihr exklusives Ergebnis-Angebot</h2>
-                            <p style="color: #374151; margin-bottom: 25px; line-height: 1.8;">
-                                Nicht mangelnde Disziplin, sondern Heißhunger und ein ausgebremster Stoffwechsel stehen oft nachhaltigen Erfolgen im Weg. Statt radikalem Verzicht empfehlen wir die <strong>Purisaki Berberine Kur</strong>, die die Fettverbrennung sanft und passiv über die Haut aktiviert – magenfreundlich und alltagstauglich.
-                            </p>
+                            '<table class="weight-table">' +
+                                '<tr>' +
+                                    '<td class="current-weight">' +
+                                        '<div class="weight-circle">' + answers.weight + '</div>' +
+                                        '<p style="color: #6b7280;">Aktuell: <strong>' + answers.weight + ' kg</strong></p>' +
+                                    '</td>' +
+                                    '<td class="target-weight">' +
+                                        '<div class="weight-circle">' + answers.targetWeight + '</div>' +
+                                        '<p style="color: #6b7280;">Ziel: <strong>' + answers.targetWeight + ' kg</strong></p>' +
+                                        '<p style="color: #6b7280; font-size: 14px; margin-top: 10px;">Bauchumfang: -3 bis -5 cm</p>' +
+                                    '</td>' +
+                                '</tr>' +
+                            '</table>' +
+                        '</div>' +
 
-                            <div class="product-box">
-                                <div class="product-image" style="padding: 0; overflow: hidden; background: none;">
-                                    <img src="Image/offer.jpg" alt="Purisaki Pflaster" style="width: 100%; height: 100%; object-fit: cover;">
-                                </div>
-                                <h3 style="text-align: center; font-size: 22px; margin-bottom: 15px;">Purisaki Berberine Pflaster (Monatskur)</h3>
-                                <div class="price-container">
-                                    <span class="old-price">€ 49,99</span>
-                                    <span class="new-price">14,99€</span>
-                                </div>
-                                <a href="https://secure.gesundheits-journal.com/click/2" target="_blank" class="order-btn">
-                                    JETZT BESTELLEN & ABNEHMEN >>
-                                </a>
-                                <p class="guarantee">100% Geld-zurück-Garantie!</p>
-                            </div>
-                        </div>
+                        // Result Box 2: Product
+                        '<div class="results-box">' +
+                            '<h2>Ihr exklusives Ergebnis-Angebot</h2>' +
+                            '<p style="color: #374151; margin-bottom: 25px; line-height: 1.8;">' +
+                                'Nicht mangelnde Disziplin, sondern Heißhunger und ein ausgebremster Stoffwechsel stehen oft nachhaltigen Erfolgen im Weg. Statt radikalem Verzicht empfehlen wir die <strong>Purisaki Berberine Kur</strong>, die die Fettverbrennung sanft und passiv über die Haut aktiviert – magenfreundlich und alltagstauglich.' +
+                            '</p>' +
 
-                        <div class="reviews-section">
-                            <h3 style="font-size: 22px; margin-bottom: 20px;">Bewertungen</h3>
-                            <div class="rating-header">
-                                <span class="rating-number">4.6</span>
-                                <span class="stars">★★★★★</span>
-                                <span style="color: #6b7280;">von 5</span>
-                            </div>
+                            '<div class="product-box">' +
+                                '<div class="product-image">' +
+                                    '<img src="https://statics.myclickfunnels.com/workspace/vBnXGD/image/20403269/file/47d12178985d642fae11a81c4a1eedae.jpg" alt="Purisaki Pflaster">' +
+                                '</div>' +
+                                '<h3 style="text-align: center; font-size: 22px; margin-bottom: 15px;">Purisaki Berberine Pflaster (Monatskur)</h3>' +
+                                '<div class="price-container">' +
+                                    '<span class="old-price">€ 49,99</span>' +
+                                    '<span class="new-price">14,99€</span>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>' +
 
-                            <div class="review">
-                                <div class="review-header">
-                                    <div class="review-avatar">S</div>
-                                    <div class="review-info">
-                                        <div class="review-name">Sofia Eckstein</div>
-                                        <div class="review-date">Am 15.01.2025</div>
-                                        <div class="verified">✓ Verifizierter Kauf</div>
-                                        <div class="review-stars">★★★★★</div>
-                                    </div>
-                                </div>
-                                <p>
-                                    Ich hatte jahrelang Probleme mit Heißhunger. Nach 1 Woche war der Appetit deutlich weniger
-                                    und nach 4 Wochen hatte ich fast 4 kg verloren. Sehr angenehm und ohne Stress.
-                                </p>
-                            </div>
+                        // Result Box 3: Reviews
+                        '<div class="reviews-section">' +
+                            '<h3 style="font-size: 22px; margin-bottom: 20px;">Bewertungen</h3>' +
+                            '<div class="rating-header">' +
+                                '<span class="rating-number">4.6</span>' +
+                                '<span class="stars">★★★★★</span>' +
+                                '<span style="color: #6b7280;">von 5</span>' +
+                            '</div>' +
 
-                            <div class="review">
-                                <div class="review-header">
-                                    <div class="review-avatar">M</div>
-                                    <div class="review-info">
-                                        <div class="review-name">Markus Hoffmann</div>
-                                        <div class="review-date">Am 02.01.2025</div>
-                                        <div class="verified">✓ Verifizierter Kauf</div>
-                                        <div class="review-stars">★★★★☆</div>
-                                    </div>
-                                </div>
-                                <p>
-                                    Anfangs war ich skeptisch, aber ich wurde positiv überrascht. Kein Magenproblem,
-                                    weniger Hunger und die Waage geht langsam aber konstant runter.
-                                </p>
-                            </div>
+                            '<div class="review">' +
+                                '<div class="review-header">' +
+                                    '<div class="review-avatar">S</div>' +
+                                    '<div class="review-info">' +
+                                        '<div class="review-name">Sofia Eckstein</div>' +
+                                        '<div class="review-date">Am 15.01.2025</div>' +
+                                        '<div class="verified">✓ Verifizierter Kauf</div>' +
+                                        '<div class="review-stars">★★★★★</div>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<p>Ich hatte jahrelang Probleme mit Heißhunger. Nach 1 Woche war der Appetit deutlich weniger und nach 4 Wochen hatte ich fast 4 kg verloren. Sehr angenehm und ohne Stress.</p>' +
+                            '</div>' +
 
-                            <div class="review">
-                                <div class="review-header">
-                                    <div class="review-avatar">L</div>
-                                    <div class="review-info">
-                                        <div class="review-name">Laura Stein</div>
-                                        <div class="review-date">Am 21.12.2024</div>
-                                        <div class="verified">✓ Verifizierter Kauf</div>
-                                        <div class="review-stars">★★★★★</div>
-                                    </div>
-                                </div>
-                                <p>
-                                    Endlich etwas, das in meinen Alltag passt. Ich klebe das Pflaster morgens auf
-                                    und muss an nichts mehr denken. Absolut empfehlenswert!
-                                </p>
-                            </div>
-                        </div>
+                            '<div class="review">' +
+                                '<div class="review-header">' +
+                                    '<div class="review-avatar">M</div>' +
+                                    '<div class="review-info">' +
+                                        '<div class="review-name">Markus Hoffmann</div>' +
+                                        '<div class="review-date">Am 02.01.2025</div>' +
+                                        '<div class="verified">✓ Verifizierter Kauf</div>' +
+                                        '<div class="review-stars">★★★★☆</div>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<p>Anfangs war ich skeptisch, aber ich wurde positiv überrascht. Kein Magenproblem, weniger Hunger und die Waage geht langsam aber konstant runter.</p>' +
+                            '</div>' +
 
-                        <div class="results-box">
-                            <h3 style="margin-bottom: 20px;">Wichtiger Hinweis</h3>
-                            <div class="disclaimer">
-                                <p>
-                                    Die hier dargestellten Inhalte dienen ausschließlich Informationszwecken und ersetzen
-                                    keine medizinische Beratung. Ergebnisse können individuell variieren und sind nicht garantiert.
-                                </p>
-                                <p>
-                                    Nahrungsergänzungsmittel sind kein Ersatz für eine ausgewogene Ernährung und
-                                    eine gesunde Lebensweise.
-                                </p>
-                                <p>
-                                    Bei bestehenden Erkrankungen, Schwangerschaft oder Medikamenteneinnahme
-                                    konsultieren Sie bitte vor der Anwendung Ihren Arzt.
-                                </p>
-                            </div>
-                        </div>
+                            '<div class="review">' +
+                                '<div class="review-header">' +
+                                    '<div class="review-avatar">L</div>' +
+                                    '<div class="review-info">' +
+                                        '<div class="review-name">Laura Stein</div>' +
+                                        '<div class="review-date">Am 21.12.2024</div>' +
+                                        '<div class="verified">✓ Verifizierter Kauf</div>' +
+                                        '<div class="review-stars">★★★★★</div>' +
+                                    '</div>' +
+                                '</div>' +
+                                '<p>Endlich etwas, das in meinen Alltag passt. Ich klebe das Pflaster morgens auf und muss an nichts mehr denken. Absolut empfehlenswert!</p>' +
+                            '</div>' +
+                        '</div>' +
 
-                    </div>
-                </div>
-            `;
+                        // Button placed AFTER reviews
+                        '<a href="https://secure.gesundheits-journal.com/click/2" target="_blank" class="order-btn">' +
+                            'JETZT BESTELLEN & ABNEHMEN >>' +
+                        '</a>' +
+                        '<p class="guarantee">100% Geld-zurück-Garantie!</p>' +
+
+                        // Disclaimer
+                        '<div class="results-box">' +
+                            '<h3 style="margin-bottom: 20px;">Wichtiger Hinweis</h3>' +
+                            '<div class="disclaimer">' +
+                                '<p>Die hier dargestellten Inhalte dienen ausschließlich Informationszwecken und ersetzen keine medizinische Beratung. Ergebnisse können individuell variieren und sind nicht garantiert.</p>' +
+                                '<p>Nahrungsergänzungsmittel sind kein Ersatz für eine ausgewogene Ernährung und eine gesunde Lebensweise.</p>' +
+                                '<p>Bei bestehenden Erkrankungen, Schwangerschaft oder Medikamenteneinnahme konsultieren Sie bitte vor der Anwendung Ihren Arzt.</p>' +
+                            '</div>' +
+                        '</div>' +
+
+                    '</div>' +
+                '</div>';
         }
 
         // Initial render
