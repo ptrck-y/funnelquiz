@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: #007bff; 
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* CHANGED: Logic for Image Logo instead of SVG */
+        .logo img {
+            width: 200px;       /* Sets a nice width */
+            height: auto;       /* Maintains aspect ratio */
+            max-width: 100%;    /* Ensures it doesn't overflow on tiny screens */
+            display: inline-block;
+        }
+
+        .question-container {
+            margin-bottom: 40px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            padding: 18px 24px;
+            background-color: #007bff;
+            color: white;
+            border: 2px solid #007bff;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: left;
+            transition: all 0.2s;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .option-btn:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .option-btn.selected {
+            border-color: #004494;
+            background-color: #004494;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .gender-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .gender-btn {
+            padding: 30px 20px;
+            background-color: #007bff;
+            color: white;
+            border: 2px solid #007bff;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .gender-btn:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        .gender-btn.selected {
+            border-color: #004494;
+            background-color: #004494;
+            color: white;
+        }
+
+        .gender-icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 18px;
+            border: 2px solid #d1d5db;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .error-message {
+            color: #dc2626;
+            background-color: #fef2f2;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #fecaca;
+            margin-bottom: 15px;
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 18px 24px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .next-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #f0f7ff 0%, #dbeafe 100%);
+            border: 2px solid #90caf9;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .info-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .testimonial-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .loading-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+        }
+
+        .spinner {
+            width: 64px;
+            height: 64px;
+            border: 4px solid #90caf9;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .results-container {
+            background-color: #f9fafb;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .results-box {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .profile-box {
+            background-color: #f0f7ff;
+            border: 2px solid #90caf9;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .profile-box p {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .weight-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        .weight-table td {
+            border: 2px solid #d1d5db;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .weight-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .current-weight {
+            background-color: #eef2ff;
+        }
+
+        .current-weight .weight-circle {
+            background-color: #c7d2fe;
+            color: #312e81;
+        }
+
+        .target-weight {
+            background-color: #f0f7ff;
+        }
+
+        .target-weight .weight-circle {
+            background-color: #bbdefb;
+            color: #0d47a1;
+        }
+
+        .product-box {
+            background-color: #f0f7ff;
+            border: 2px solid #90caf9;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .product-image {
+            background-color: #d1d5db;
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .price-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .old-price {
+            font-size: 28px;
+            color: #9ca3af;
+            text-decoration: line-through;
+        }
+
+        .new-price {
+            font-size: 48px;
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .order-btn {
+            width: 100%;
+            padding: 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        .order-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .guarantee {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #374151;
+        }
+
+        .reviews-section {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .rating-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .rating-number {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 28px;
+        }
+
+        .review {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 25px;
+            margin-bottom: 25px;
+        }
+
+        .review:last-child {
+            border-bottom: none;
+        }
+
+        .review-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            background-color: #007bff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .review-info {
+            flex: 1;
+        }
+
+        .review-name {
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .review-date {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .verified {
+            color: #007bff;
+            font-size: 12px;
+        }
+
+        .review-stars {
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .disclaimer {
+            background-color: #f3f4f6;
+            border-radius: 10px;
+            padding: 25px;
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.8;
+        }
+
+        .disclaimer p {
+            margin-bottom: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .gender-options {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .weight-table {
+                font-size: 14px;
+            }
+
+            .weight-circle {
+                width: 80px;
+                height: 80px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        const quizData = {
+            questions: [
+                {
+                    id: 'goal',
+                    question: 'Was ist Ihr Hauptziel?',
+                    type: 'single',
+                    options: [
+                        'Endgültig 1-5 kg abnehmen',
+                        'Endgültig 5-10 kg abnehmen',
+                        'Endgültig 10-15 kg abnehmen',
+                        'Hartnäckiges Bauchfett gezielt abbauen'
+                    ]
+                },
+                {
+                    id: 'gender',
+                    question: 'Was ist Ihr Geschlecht?',
+                    subtitle: 'Geschlecht und Hormone haben einen Einfluss auf den Stoffwechsel.',
+                    type: 'gender',
+                    options: ['Männlich', 'Weiblich']
+                },
+                {
+                    id: 'age',
+                    question: 'Wie alt sind Sie?',
+                    type: 'single',
+                    options: [
+                        'Unter 20 Jahre',
+                        '20-30 Jahre',
+                        '30-40 Jahre',
+                        '40-50 Jahre',
+                        '50-60 Jahre',
+                        '60-70 Jahre',
+                        '70+ Jahre'
+                    ]
+                },
+                {
+                    id: 'testimonial',
+                    type: 'info',
+                    title: 'Über 15.000 erfolgreiche Anwender sprechen für sich!',
+                    content: 'Tausende Anwender berichten von sichtbaren Erfolgen innerhalb weniger Wochen – 9 von 10 hatten nach wenigen Tagen keine Heißhunger-Attacken mehr und bereits nach 4 Wochen 2-3 cm Bauchumfang weniger.'
+                },
+                {
+                    id: 'height',
+                    question: 'Wie groß sind Sie?',
+                    type: 'input',
+                    placeholder: 'Bitte geben Sie Ihre Körpergröße ein (cm)',
+                    min: 150,
+                    max: 250
+                },
+                {
+                    id: 'weight',
+                    question: 'Wie hoch ist Ihr Gewicht?',
+                    type: 'input',
+                    placeholder: 'Bitte geben Sie Ihr derzeitiges Gewicht ein (kg)',
+                    min: 50,
+                    max: 200
+                },
+                {
+                    id: 'targetWeight',
+                    question: 'Was ist Ihr Zielgewicht?',
+                    type: 'input',
+                    placeholder: 'Bitte geben Sie Ihr Zielgewicht ein (kg)',
+                    min: 50,
+                    max: 200
+                },
+                {
+                    id: 'science',
+                    type: 'info',
+                    title: 'Der wahre Grund, warum Diäten scheitern – und weshalb Purisaki die Lösung ist',
+                    content: 'Studien zeigen, dass klassische Diäten häufig scheitern, weil der Stoffwechsel herunterfährt und der Körper verstärkt Fett speichert.',
+                    subtitle: 'Der Purisaki-Ansatz:',
+                    bullets: [
+                        'Stoffwechsel wird gezielt aktiviert – viele Anwender verlieren im ersten Monat zwischen 4-6 kg und reduzieren sichtbar ihren Bauchumfang.',
+                        '✅ Weniger Heißhunger ab den ersten Tagen',
+                        '✅ Nachhaltige Stoffwechsel-Aktivierung statt Jo-Jo-Effekt'
+                    ]
+                },
+                {
+                    id: 'fatArea',
+                    question: 'Wo setzen Sie am meisten Fett an?',
+                    type: 'single',
+                    options: [
+                        'Bauch',
+                        'Hüfte / Taille',
+                        'Oberschenkel',
+                        'Po',
+                        'Gleichmäßig verteilt'
+                    ]
+                },
+                {
+                    id: 'challenge',
+                    question: 'Was ist Ihre größte Herausforderung beim Abnehmen?',
+                    type: 'single',
+                    options: [
+                        'Ständiger Heißhunger & Süßlust',
+                        'Langsamer Stoffwechsel (Ich esse wenig, nehme aber nicht ab)',
+                        'Mangelnde Zeit für Sport & Kochen'
+                    ]
+                },
+                {
+                    id: 'willingness',
+                    question: 'Wären Sie bereit, einmal täglich ein diskretes Pflaster aufzukleben, um Ihr Ziel schneller zu erreichen?',
+                    type: 'single',
+                    options: ['Ja, absolut!', 'Vielleicht']
+                }
+            ]
+        };
+
+        let currentStep = 0;
+        let answers = {};
+        let isLoading = false;
+
+        function generatePersonalizedChart() {
+            const currentWeight = parseFloat(answers.weight) || 75;
+            const targetWeight = parseFloat(answers.targetWeight) || 65;
+            const weightDiff = (currentWeight - targetWeight) <= 0 ? 1 : (currentWeight - targetWeight);
+            
+            const month1 = currentWeight - (weightDiff * 0.4);
+            const month2 = currentWeight - (weightDiff * 0.7);
+            const month3 = targetWeight;
+            
+            return `
+                <div style="background: white; padding: 25px; border-radius: 10px; margin: 20px 0;">
+                    <h3 style="text-align: center; margin-bottom: 20px; color: #374151;">Ihr voraussichtlicher Gewichtsverlauf</h3>
+                    <div style="position: relative; height: 250px; display: flex; justify-content: space-around; padding: 20px 0;">
+                        <div style="position: absolute; left: 0; top: 0; bottom: 20px; display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; color: #6b7280;">
+                            <span>${Math.ceil(currentWeight)}kg</span>
+                            <span>${Math.ceil(currentWeight - (weightDiff / 2))}kg</span>
+                            <span>${Math.ceil(targetWeight)}kg</span>
+                        </div>
+                        
+                        <div style="flex: 1; max-width: 100px; margin: 0 10px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
+                            <div style="background: linear-gradient(to top, #3b82f6, #60a5fa); height: 100%; border-radius: 8px 8px 0 0; position: relative;">
+                                <div style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #1e40af; white-space: nowrap;">${currentWeight.toFixed(1)} kg</div>
+                            </div>
+                            <div style="text-align: center; margin-top: 10px; font-size: 14px; font-weight: 600; color: #374151;">Start</div>
+                        </div>
+                        
+                        <div style="flex: 1; max-width: 100px; margin: 0 10px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
+                            <div style="background: linear-gradient(to top, #3b82f6, #93c5fd); height: ${((month1 - targetWeight) / weightDiff) * 100}%; border-radius: 8px 8px 0 0; position: relative;">
+                                <div style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #1d4ed8; white-space: nowrap;">${month1.toFixed(1)} kg</div>
+                            </div>
+                            <div style="text-align: center; margin-top: 10px; font-size: 14px; font-weight: 600; color: #374151;">Monat 1</div>
+                        </div>
+                        
+                        <div style="flex: 1; max-width: 100px; margin: 0 10px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
+                            <div style="background: linear-gradient(to top, #3b82f6, #93c5fd); height: ${((month2 - targetWeight) / weightDiff) * 100}%; border-radius: 8px 8px 0 0; position: relative;">
+                                <div style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #1d4ed8; white-space: nowrap;">${month2.toFixed(1)} kg</div>
+                            </div>
+                            <div style="text-align: center; margin-top: 10px; font-size: 14px; font-weight: 600; color: #374151;">Monat 2</div>
+                        </div>
+                        
+                        <div style="flex: 1; max-width: 100px; margin: 0 10px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end;">
+                            <div style="background: linear-gradient(to top, #2563eb, #3b82f6); height: 20%; border-radius: 8px 8px 0 0; position: relative; display: flex; align-items: center; justify-content: center;">
+                                <div style="position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #1e3a8a; white-space: nowrap;">${targetWeight.toFixed(1)} kg</div>
+                                <span style="font-size: 24px;">🎯</span>
+                            </div>
+                            <div style="text-align: center; margin-top: 10px; font-size: 14px; font-weight: 600; color: #374151;">Ziel</div>
+                        </div>
+                    </div>
+                    <p style="text-align: center; color: #6b7280; font-size: 14px; margin-top: 20px;">
+                        Geschätzter Gewichtsverlust: <strong style="color: #007bff;">${weightDiff.toFixed(1)} kg</strong> in ca. 3 Monaten
+                    </p>
+                </div>
+            `;
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            const totalSteps = quizData.questions.length + 2;
+            const progress = ((currentStep + 1) / totalSteps) * 100;
+
+            if (isLoading) {
+                app.innerHTML = `
+                    <div class="loading-screen">
+                        <div class="spinner"></div>
+                        <h2>Antworten werden analysiert...</h2>
+                    </div>
+                `;
+                return;
+            }
+
+            if (currentStep >= quizData.questions.length) {
+                renderResults();
+                return;
+            }
+
+            const question = quizData.questions[currentStep];
+            
+            // CHANGED: Replaced SVG with IMG tag for logo
+            let html = `
+                <div class="container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progress}%"></div>
+                    </div>
+                    <div class="logo">
+                        <img src="Image/logo.jpg" alt="Purisaki Logo">
+                    </div>
+            `;
+
+            if (question.type === 'info') {
+                html += `
+                    <div class="info-box">
+                        <h2>${question.title}</h2>
+                         ${question.id === 'testimonial' ? `
+                            <div class="testimonial-grid">
+                                <div class="testimonial-item" style="grid-column: 1 / -1; aspect-ratio: auto; background: none;">
+                                    <img src="Image/Collage.png" alt="Erfolgsgeschichte" style="width: 100%; height: auto; border-radius: 10px; object-fit: cover;">
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        ${question.id === 'science' ? generatePersonalizedChart() : ''}
+                        
+                        ${(question.id !== 'testimonial' && question.id !== 'science') ? `
+                            <div style="background: linear-gradient(135deg, #e0f2ff 0%, #dbeafe 100%); height: 250px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 20px 0;">
+                                <div style="text-align: center;">
+                                    <div style="font-size: 72px; margin-bottom: 10px;">📊</div>
+                                    <p style="color: #6b7280; font-weight: 600;">[Grafik: Stoffwechsel-Aktivierung]</p>
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        <p style="font-size: 18px; line-height: 1.8; margin-bottom: 15px;">${question.content}</p>
+                        ${question.subtitle ? `<p style="font-size: 18px; font-weight: bold; margin-bottom: 15px;">${question.subtitle}</p>` : ''}
+                        ${question.bullets ? `
+                            <div style="background-color: white; padding: 20px; border-radius: 10px;">
+                                ${question.bullets.map(bullet => `<p style="margin-bottom: 10px;">${bullet}</p>`).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                    <button class="next-btn" onclick="nextStep()">Weiter ›</button>
+                `;
+            } else {
+                html += `
+                    <div class="question-container">
+                        <h2>${question.question}</h2>
+                        ${question.subtitle ? `<p class="subtitle">${question.subtitle}</p>` : ''}
+                `;
+
+                if (question.type === 'single') {
+                    html += '<div class="options">';
+                    question.options.forEach(option => {
+                        const selected = answers[question.id] === option ? 'selected' : '';
+                        html += `<button class="option-btn ${selected}" onclick="selectOption('${question.id}', '${option}')">${option}</button>`;
+                    });
+                    html += '</div>';
+                } else if (question.type === 'gender') {
+                    html += '<div class="gender-options">';
+                    question.options.forEach(option => {
+                        const selected = answers[question.id] === option ? 'selected' : '';
+                        const icon = option === 'Männlich' ? '👨' : '👩';
+                        html += `
+                            <button class="gender-btn ${selected}" onclick="selectOption('${question.id}', '${option}')">
+                                <div class="gender-icon">${icon}</div>
+                                <div style="font-weight: 600; font-size: 16px;">${option}</div>
+                            </button>
+                        `;
+                    });
+                    html += '</div>';
+                } else if (question.type === 'input') {
+                    html += `
+                        <input type="number" id="input-${question.id}" class="input-field" placeholder="${question.placeholder}" value="${answers[question.id] || ''}" oninput="updateInput('${question.id}', this.value)">
+                        <div id="error-${question.id}" class="error-message hidden"></div>
+                        <button class="next-btn" onclick="validateAndNext()">Weiter ›</button>
+                    `;
+                }
+
+                html += '</div>';
+            }
+
+            html += '</div>';
+            app.innerHTML = html;
+        }
+
+        function selectOption(questionId, value) {
+            answers[questionId] = value;
+            render();
+            setTimeout(() => nextStep(), 300);
+        }
+
+        function updateInput(questionId, value) {
+            answers[questionId] = value;
+        }
+
+        function validateAndNext() {
+            const question = quizData.questions[currentStep];
+            const value = answers[question.id];
+            const numValue = parseFloat(value);
+
+            let error = '';
+
+            if (!value) {
+                error = 'Bitte geben Sie einen Wert ein';
+            } else if (question.id === 'height') {
+                if (numValue < 150 || numValue > 250) {
+                    error = 'Bitte geben Sie eine realistische Körpergröße ein (zwischen 150 cm und 250 cm)';
+                }
+            } else if (question.id === 'weight') {
+                if (numValue < 50 || numValue > 200) {
+                    error = 'Bitte geben Sie ein realistisches Gewicht ein (zwischen 50 kg und 200 kg)';
+                }
+            } else if (question.id === 'targetWeight') {
+                const currentWeight = parseFloat(answers.weight);
+                if (Math.abs(currentWeight - numValue) > 50) {
+                    error = 'Bitte geben Sie einen realistischen Wert ein. Der Unterschied zwischen Ihrem aktuellen Gewicht und Ihrem Zielgewicht sollte nicht mehr als 50 kg betragen';
+                }
+            }
+
+            if (error) {
+                const errorDiv = document.getElementById(`error-${question.id}`);
+                errorDiv.textContent = error;
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            nextStep();
+        }
+
+        function nextStep() {
+            if (currentStep < quizData.questions.length - 1) {
+                currentStep++;
+                render();
+            } else {
+                isLoading = true;
+                render();
+                setTimeout(() => {
+                    isLoading = false;
+                    currentStep++;
+                    render();
+                }, 2000);
+            }
+        }
+
+        function calculateBMI() {
+            const heightM = parseFloat(answers.height) / 100;
+            const weight = parseFloat(answers.weight);
+            return (weight / (heightM * heightM)).toFixed(1);
+        }
+
+        function calculateTargetDate() {
+            const weightDiff = parseFloat(answers.weight) - parseFloat(answers.targetWeight);
+            const weeks = Math.ceil(Math.abs(weightDiff) / 0.5);
+            const date = new Date();
+            date.setDate(date.getDate() + (weeks * 7));
+            return date.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+
+        function renderResults() {
+            const bmi = calculateBMI();
+            const targetDate = calculateTargetDate();
+            const app = document.getElementById('app');
+
+            app.innerHTML = `
+                <div class="results-container">
+                    <div class="container">
+                        <div class="results-box">
+                            <h1>Ihr Weg zum Zielgewicht</h1>
+                            <p style="text-align: center; font-size: 18px; color: #374151; margin-bottom: 30px;">
+                                Basierend auf Ihren Angaben können Sie Ihr Ziel von <strong>${answers.targetWeight} kg</strong> voraussichtlich bis zum <strong>${targetDate}</strong> erreichen.
+                            </p>
+
+                            <div class="profile-box">
+                                <p><strong>Ihr Stoffwechsel-Profil:</strong> Optimierungsbedarf.</p>
+                                <p><strong>Haupthindernis:</strong> Langsamer Stoffwechsel & Heißhunger.</p>
+                                <p><strong>Ihr aktueller BMI:</strong> ${bmi}</p>
+                            </div>
+
+                            <table class="weight-table">
+                                <tr>
+                                    <td class="current-weight">
+                                        <div class="weight-circle">${answers.weight}</div>
+                                        <p style="color: #6b7280;">Aktuell: <strong>${answers.weight} kg</strong></p>
+                                    </td>
+                                    <td class="target-weight">
+                                        <div class="weight-circle">${answers.targetWeight}</div>
+                                        <p style="color: #6b7280;">Ziel: <strong>${answers.targetWeight} kg</strong></p>
+                                        <p style="color: #6b7280; font-size: 14px; margin-top: 10px;">Bauchumfang: -3 bis -5 cm</p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="results-box">
+                            <h2>Ihr exklusives Ergebnis-Angebot</h2>
+                            <p style="color: #374151; margin-bottom: 25px; line-height: 1.8;">
+                                Nicht mangelnde Disziplin, sondern Heißhunger und ein ausgebremster Stoffwechsel stehen oft nachhaltigen Erfolgen im Weg. Statt radikalem Verzicht empfehlen wir die <strong>Purisaki Berberine Kur</strong>, die die Fettverbrennung sanft und passiv über die Haut aktiviert – magenfreundlich und alltagstauglich.
+                            </p>
+
+                            <div class="product-box">
+                                <div class="product-image" style="padding: 0; overflow: hidden; background: none;">
+                                    <img src="Image/offer.jpg" alt="Purisaki Pflaster" style="width: 100%; height: 100%; object-fit: cover;">
+                                </div>
+                                <h3 style="text-align: center; font-size: 22px; margin-bottom: 15px;">Purisaki Berberine Pflaster (Monatskur)</h3>
+                                <div class="price-container">
+                                    <span class="old-price">€ 49,99</span>
+                                    <span class="new-price">14,99€</span>
+                                </div>
+                                <a href="https://secure.gesundheits-journal.com/click/2" target="_blank" class="order-btn">
+                                    JETZT BESTELLEN & ABNEHMEN >>
+                                </a>
+                                <p class="guarantee">100% Geld-zurück-Garantie!</p>
+                            </div>
+                        </div>
+
+                        <div class="reviews-section">
+                            <h3 style="font-size: 22px; margin-bottom: 20px;">Bewertungen</h3>
+                            <div class="rating-header">
+                                <span class="rating-number">4.6</span>
+                                <span class="stars">★★★★★</span>
+                                <span style="color: #6b7280;">von 5</span>
+                            </div>
+
+                            <div class="review">
+                                <div class="review-header">
+                                    <div class="review-avatar">S</div>
+                                    <div class="review-info">
+                                        <div class="review-name">Sofia Eckstein</div>
+                                        <div class="review-date">Am 15.01.2025</div>
+                                        <div class="verified">✓ Verifizierter Kauf</div>
+                                        <div class="review-stars">★★★★★</div>
+                                    </div>
+                                </div>
+                                <p>
+                                    Ich hatte jahrelang Probleme mit Heißhunger. Nach 1 Woche war der Appetit deutlich weniger
+                                    und nach 4 Wochen hatte ich fast 4 kg verloren. Sehr angenehm und ohne Stress.
+                                </p>
+                            </div>
+
+                            <div class="review">
+                                <div class="review-header">
+                                    <div class="review-avatar">M</div>
+                                    <div class="review-info">
+                                        <div class="review-name">Markus Hoffmann</div>
+                                        <div class="review-date">Am 02.01.2025</div>
+                                        <div class="verified">✓ Verifizierter Kauf</div>
+                                        <div class="review-stars">★★★★☆</div>
+                                    </div>
+                                </div>
+                                <p>
+                                    Anfangs war ich skeptisch, aber ich wurde positiv überrascht. Kein Magenproblem,
+                                    weniger Hunger und die Waage geht langsam aber konstant runter.
+                                </p>
+                            </div>
+
+                            <div class="review">
+                                <div class="review-header">
+                                    <div class="review-avatar">L</div>
+                                    <div class="review-info">
+                                        <div class="review-name">Laura Stein</div>
+                                        <div class="review-date">Am 21.12.2024</div>
+                                        <div class="verified">✓ Verifizierter Kauf</div>
+                                        <div class="review-stars">★★★★★</div>
+                                    </div>
+                                </div>
+                                <p>
+                                    Endlich etwas, das in meinen Alltag passt. Ich klebe das Pflaster morgens auf
+                                    und muss an nichts mehr denken. Absolut empfehlenswert!
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="results-box">
+                            <h3 style="margin-bottom: 20px;">Wichtiger Hinweis</h3>
+                            <div class="disclaimer">
+                                <p>
+                                    Die hier dargestellten Inhalte dienen ausschließlich Informationszwecken und ersetzen
+                                    keine medizinische Beratung. Ergebnisse können individuell variieren und sind nicht garantiert.
+                                </p>
+                                <p>
+                                    Nahrungsergänzungsmittel sind kein Ersatz für eine ausgewogene Ernährung und
+                                    eine gesunde Lebensweise.
+                                </p>
+                                <p>
+                                    Bei bestehenden Erkrankungen, Schwangerschaft oder Medikamenteneinnahme
+                                    konsultieren Sie bitte vor der Anwendung Ihren Arzt.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
